@@ -7,6 +7,7 @@ document.addEventListener('click',e=>{if(!e.target.closest('#menu'))menu(false)}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#nav').classList.contains('open')){menu(false);$('#menu').focus()}})
 $('#acc').onclick=$('#demo').onclick=()=>{$("#about").close();panel.showModal()}
 panel.onclick=e=>{if(e.target===panel&&!panel.matches(':hover'))panel.close()}
+const page=document.body.dataset.page
 function language(en){
 root.lang=en?'en':'es'
 document.querySelectorAll(".dismiss").forEach(x=>x.ariaLabel=en?"Close":"Cerrar")
@@ -15,6 +16,11 @@ document.querySelectorAll('[data-en]').forEach(el=>{el.dataset.es??=el.textConte
 document.querySelectorAll('#lang button').forEach(b=>b.setAttribute('aria-pressed',String(b.lang===root.lang)))
 const description=$('meta[name=description]')
 description.content=en?'Accessibility audits and development for websites and apps.':'Auditoría y desarrollo de accesibilidad para sitios web y aplicaciones.'
+if(page){
+ const label=document.querySelector('.detail .label').textContent
+ document.title='Marino Systems | '+label
+ description.content=document.querySelector('.detail .wrap > p').textContent
+}
 $('#close').ariaLabel=en?'Close':'Cerrar'
 $('#menu').ariaLabel=en?'Menu':'Menú'
 $('#acc').ariaLabel=en?'ACC · Accessibility':'ACC · Accesibilidad'
@@ -39,10 +45,14 @@ apply()
 $('#nosotros').onclick=e=>{e.preventDefault();$('#about').showModal()}
 $('#talk').onclick=()=>$('#contact').showModal()
 function highlight(){
+if(page){
+ document.querySelector('nav a[href="/'+page+'"]').setAttribute('aria-current','page')
+ return
+}
 let current='inicio'
 for(const id of ['servicios','metodo','impacto','contacto'])if($('#'+id).getBoundingClientRect().top<=innerHeight*.36)current=id
 if(scrollY>0&&scrollY+innerHeight>=document.documentElement.scrollHeight-1)current='contacto'
-document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+current?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'))
+document.querySelectorAll('nav a').forEach(a=>(a.hash==='#'+current || current==='servicios' && a.pathname==='/servicios')?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'))
 }
 addEventListener('scroll',highlight)
 highlight()

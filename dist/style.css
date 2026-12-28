@@ -71,3 +71,22 @@ dialog{max-height:92dvh}dialog p{line-height:1.55;margin:1.4rem 0}.dismiss{float
  .bar{flex-wrap:wrap}
 }
 @media(max-width:27rem){.bar .brand{font-size:.95rem}.tools{gap:.4rem}.hero .btn{font-size:.9rem;padding:.88em .95em}#lang button{min-width:1.85em}}
+
+@media(min-width:70.01rem){nav{gap:1.35vw;padding-left:1.6vw}}
+#impacto:before{background:url('/impact.webp?v=4') center 55%/cover no-repeat}
+#servicios article{position:relative}
+#servicios h3 a:after{content:'';position:absolute;inset:0}
+#servicios h3 a:hover,.detail strong,.tileicon{color:#80102f}
+.detail .wrap{padding-block:clamp(2.5rem,5vw,6rem)}
+.detail h1{font-size:clamp(2.3rem,4.6vw,5rem);line-height:1.08}
+.detail .wrap>p{max-width:65ch;font-size:1.22rem;line-height:1.55}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,21rem),1fr));gap:1.4rem;margin:2.4rem 0}
+.tiles section{background:#f2dedd;border-radius:1.35rem;padding:clamp(1.35rem,2.5vw,3rem);display:flex;flex-direction:column;gap:1.1rem;line-height:1.55;font-size:1.1rem}
+.tileicon{display:flex;justify-content:space-between;align-items:center;font-weight:750;letter-spacing:.12em}
+.tileicon svg{width:3.5rem;background:#e8bfc1;padding:.75rem;border-radius:1rem}
+.tiles h2{font-size:clamp(1.6rem,2.1vw,2.35rem);margin:0}
+.tiles strong{margin-top:auto;padding-top:1rem;border-top:1px solid #bb9099;font-weight:620}
+.detail .btn{gap:1rem}
+.space .tiles section{line-height:1.9}
+.contrast .tiles section,.contrast .tileicon svg{background:black;border:1px solid white}
+.contrast .tiles strong,.contrast .tileicon,.contrast #servicios h3 a:hover{color:yellow}
