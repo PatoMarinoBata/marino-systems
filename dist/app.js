@@ -12,14 +12,15 @@ root.lang=en?'en':'es'
 document.querySelectorAll(".dismiss").forEach(x=>x.ariaLabel=en?"Close":"Cerrar")
 document.title='Marino Systems | '+(en?'Digital accessibility':'Accesibilidad digital')
 document.querySelectorAll('[data-en]').forEach(el=>{el.dataset.es??=el.textContent;el.textContent=el.dataset[root.lang]})
-$('#lang span').textContent=en?"EN / ES":"ES / EN"
-$('#lang').ariaLabel=en?'English · Cambiar a español':'Español · Switch to English'
+document.querySelectorAll('#lang button').forEach(b=>b.setAttribute('aria-pressed',String(b.lang===root.lang)))
+const description=$('meta[name=description]')
+description.content=en?'Accessibility audits and development for websites and apps.':'Auditoría y desarrollo de accesibilidad para sitios web y aplicaciones.'
 $('#close').ariaLabel=en?'Close':'Cerrar'
 $('#menu').ariaLabel=en?'Menu':'Menú'
 $('#acc').ariaLabel=en?'ACC · Accessibility':'ACC · Accesibilidad'
 keep('lang',root.lang)
 }
-$('#lang').onclick=()=>language(root.lang==='es')
+document.querySelectorAll('#lang button').forEach(b=>b.onclick=()=>language(b.lang==='en'))
 language(read('lang')==='en')
 const options=['links','contrast','space'],size=$('#size')
 function apply(){
@@ -33,14 +34,14 @@ for(const key of options){let val=$('#'+key).checked;root.classList.toggle(key,v
 size.value=read('size')||100
 options.forEach(k=>$('#'+k).checked=read(k)==='true')
 panel.oninput=apply
-$('#reset').onclick=()=>{$('form').reset();apply()}
+$('#reset').onclick=()=>{size.value=100;options.forEach(k=>$('#'+k).checked=false);apply()}
 apply()
-$('a[href="#nosotros"]').onclick=e=>{e.preventDefault();$('#about').showModal()}
+$('#nosotros').onclick=e=>{e.preventDefault();$('#about').showModal()}
 $('#talk').onclick=()=>$('#contact').showModal()
 function highlight(){
 let current='inicio'
 for(const id of ['servicios','metodo','impacto','contacto'])if($('#'+id).getBoundingClientRect().top<=innerHeight*.36)current=id
-if(scrollY+innerHeight>=document.documentElement.scrollHeight-1)current='contacto'
+if(scrollY>0&&scrollY+innerHeight>=document.documentElement.scrollHeight-1)current='contacto'
 document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+current?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'))
 }
 addEventListener('scroll',highlight)
