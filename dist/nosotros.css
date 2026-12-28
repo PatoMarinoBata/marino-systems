@@ -1,20 +1,62 @@
-.company{--wine:#781332}
-.company .wrap{width:88%;max-width:76rem}
-.company .intro{padding-block:clamp(3rem,6vw,6.5rem)}
-.company h1{font-size:clamp(2.45rem,7.5vw,7rem);letter-spacing:-.06em;line-height:1.08;color:var(--wine)}
-.company p{font-size:clamp(1.075rem,1.4vw,1.32rem);line-height:1.6;max-width:58ch}
-.company .intro p{font-size:clamp(1.22rem,2vw,1.8rem);line-height:1.48}
-.company .chapter{display:grid;grid-template-columns:38% 1fr;gap:8%;padding-block:clamp(2.7rem,5vw,5rem)}
-.company h2{margin:0;text-wrap:balance;color:var(--wine)}
-.company .commitment{background:#361b29;color:white}
-.company .commitment h2{color:#f7c1cb;font:italic 500 clamp(2.2rem,3.75vw,3.8rem)/1.1 Georgia,serif}
-.company p+p{margin-top:1em}
-.company a{display:inline-block;padding-block:.65em;margin-top:.8em;text-decoration:underline;text-underline-offset:.23em;color:var(--wine);font-weight:700}
-.company .chapter+.chapter{border-top:1px solid #c8a1ab}
-.contrast .company{--wine:yellow}
-.contrast .company .commitment{background:black}
-.contrast .company .commitment h2{color:yellow}
-.space .company :is(p,h1,h2){line-height:1.85}
-.large .company .chapter{grid-template-columns:1fr;gap:1.5rem}
-.large .company :is(h1,h2){font-size:clamp(1.4rem,7vw,3rem)}
-@media(max-width:52rem){.company .chapter{grid-template-columns:1fr;gap:1.5rem}}
+/* Shared editorial layout for the home page and the studio story. */
+.company,.faq,#producto{--wine:#781332;--rule:#c6a5aa}
+.company .wrap,.duo{width:88%;max-width:79rem}
+.welcome,.duo{display:grid;grid-template-columns:42fr 52fr;align-items:center;gap:6%;padding-block:clamp(3rem,6vw,6rem)}
+.welcome{padding-block:clamp(2.4rem,4.4vw,5rem);grid-template-columns:44fr 50fr}
+.welcome img{width:100%;display:block;border-radius:48% 48% 1rem 1rem / 35% 35% 1rem 1rem}
+.company h1{font-size:clamp(2.75rem,5.05vw,4.9rem);letter-spacing:-.065em;line-height:1.07;margin:.34em 0}
+.company h1 em{display:block;font:italic 1.02em/1.15 Georgia,serif;letter-spacing:-.062em}
+.company p,.duo p{font-size:clamp(1.06rem,1.35vw,1.28rem);line-height:1.62;max-width:58ch}
+.company p+p,.duo h2+p{margin-top:1em}
+.storylink{display:inline-flex;align-items:center;gap:.65em;font-weight:700;color:#781332;margin-top:1.1rem;padding:.65rem 0;text-decoration:underline;text-underline-offset:.28em;line-height:1.5}
+.storylink span:last-child{font-size:1.32em}
+.storylink:hover{text-decoration-thickness:3px}
+.letter{background:#301d27;color:#fff6e5}
+.letter .label{color:#f5bac7}
+.duo h2,.voice h2{font-size:clamp(2rem,3.3vw,3.45rem);line-height:1.12;text-wrap:balance}
+.company .duo,.faq .duo{align-items:start}
+.company .voice{padding-block:clamp(3rem,6vw,6.5rem);text-align:center}
+.voice h2{font:italic clamp(2.55rem,5.1vw,5.5rem)/1.08 Georgia,serif;color:var(--wine);max-width:20ch;letter-spacing:-.045em;margin:.38em auto .5em}
+.voice p{margin-inline:auto}
+.future{border-top:1px solid var(--rule)}
+#producto{background:#fff9f3}
+#producto .btn{margin-top:1.6rem}
+.demo{min-width:0;margin:0;background:#f0dadb;padding:clamp(1rem,2vw,2.2rem);border-radius:1.5rem;border:1px solid #dab6ba;box-shadow:.5rem .6rem 0 #e5bbc2}
+.demo legend{float:left;font-weight:750;font-size:1.15rem}
+.choices{clear:both;display:flex;flex-wrap:wrap;gap:.25rem 1.1rem;padding:.85rem 0}
+.choices label{margin:0;display:flex;align-items:center;min-height:2.75rem;font-weight:600;cursor:pointer}
+.choices input{margin-right:.4rem;flex:none;accent-color:var(--wine)}
+#sample{padding:clamp(1rem,2vw,2rem);border-radius:.9rem;background:#fffcf9;border:1px solid transparent}
+#sample strong{display:block;font-size:1.35em;letter-spacing:-.03em;line-height:1.25}
+#sample p{font-size:1.05em;margin-top:.6em}
+.demo:has(#sample-zoom:checked) #sample{font-size:1.35rem}
+.demo:has(#sample-night:checked) #sample{background:black;color:#fff6e5}
+.demo:has(#sample-leading:checked) #sample :is(p,strong){line-height:2.1}
+.faq details{border-top:1px solid var(--rule)}
+.faq details:last-child{border-bottom:1px solid var(--rule)}
+.faq summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.45rem 0;font-size:clamp(1.08rem,1.5vw,1.4rem);line-height:1.4;font-weight:670;letter-spacing:-.025em}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:'+';font-size:1.65rem;color:var(--wine)}
+.faq [open] summary:after{content:'−'}
+.faq summary:hover span{text-decoration:underline;text-underline-offset:.23em}
+.faq p{padding-bottom:1.5rem}
+.contrast :is(.company,.faq,#producto){--wine:var(--text);--rule:var(--text)}
+html.contrast #producto,.contrast :is(.letter,.demo,#sample){background:black;color:var(--text);border-color:var(--text);box-shadow:none}
+.contrast .storylink{color:var(--text)}
+.contrast .welcome img{display:none}
+.contrast .welcome,.large :is(.welcome,.duo){grid-template-columns:1fr;gap:2rem}
+.contrast .choices input{accent-color:#ffed69}
+.space :is(.company,.duo) :is(p,h1,h2,em,strong,summary){line-height:1.85}
+.large :is(.company,.duo) :is(h1,h2){font-size:clamp(1.35rem,7vw,2.8rem)}
+@media(max-width:54rem){
+ .welcome,.duo{grid-template-columns:1fr;gap:2rem}
+ .welcome img{max-width:32rem;margin:auto}
+ .welcome h1{font-size:clamp(2.2rem,9.8vw,4rem)}
+ .company .voice{text-align:left}
+ .voice h2,.voice p{margin-inline:0}
+}
+.duo>*,.welcome>*{min-width:0}
+.demo:has(#sample-night:checked) #sample{border-color:currentColor}
+.contrast .demo:has(#sample-night:checked) #sample{outline:2px solid var(--text);outline-offset:3px}
+.night-note,.contrast .choices .night-choice{display:none}
+.contrast .choices .night-note{display:flex;align-items:center}

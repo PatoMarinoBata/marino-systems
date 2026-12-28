@@ -87,3 +87,6 @@ if (page === 'como-trabajamos') {
   revealStep()
   refreshLabel()
 }
+
+const tryACC = $('#tryACC')
+if (tryACC) tryACC.onclick = () => panel.showModal()
