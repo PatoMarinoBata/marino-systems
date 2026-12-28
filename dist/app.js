@@ -56,7 +56,34 @@ if(page){
 let current='inicio'
 for(const id of ['servicios','metodo','impacto','contacto'])if($('#'+id).getBoundingClientRect().top<=innerHeight*.36)current=id
 if(scrollY>0&&scrollY+innerHeight>=document.documentElement.scrollHeight-1)current='contacto'
-document.querySelectorAll('nav a').forEach(a=>(a.hash==='#'+current || current==='servicios' && a.pathname==='/servicios')?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'))
+document.querySelectorAll('nav a').forEach(a=>(a.hash==='#'+current || current==='metodo' && a.pathname==='/como-trabajamos' || current==='servicios' && a.pathname==='/servicios')?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'))
 }
 addEventListener('scroll',highlight)
 highlight()
+
+if (page === 'como-trabajamos') {
+  const steps = [...document.querySelectorAll('.process details')]
+  const expand = $('#expand')
+  function refreshLabel() {
+    const allOpen = steps.every(step => step.open)
+    expand.children[0].hidden = allOpen
+    expand.children[1].hidden = !allOpen
+  }
+  expand.hidden = false
+  expand.onclick = () => {
+    const show = steps.some(step => !step.open)
+    steps.forEach(step => step.open = show)
+    refreshLabel()
+  }
+  steps.forEach(step => step.addEventListener('toggle', refreshLabel))
+  function revealStep() {
+    const target = steps.find(step => '#' + step.id === location.hash)
+    if (!target) return
+    steps.forEach(step => step.open = step === target)
+    target.querySelector('summary').focus({preventScroll:true})
+    target.scrollIntoView({block:'start'})
+  }
+  addEventListener('hashchange', revealStep)
+  revealStep()
+  refreshLabel()
+}
