@@ -5,7 +5,7 @@ function menu(open){$('#nav').classList.toggle('open',open);$('#menu').setAttrib
 $('#menu').onclick=()=>menu(!$('#nav').classList.contains('open'))
 document.addEventListener('click',e=>{if(!e.target.closest('#menu'))menu(false)})
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#nav').classList.contains('open')){menu(false);$('#menu').focus()}})
-for (const button of document.querySelectorAll('#acc, #demo')) {
+for (const button of document.querySelectorAll('#acc')) {
   button.onclick=()=>panel.showModal()
 }
 panel.onclick=e=>{if(e.target===panel&&!panel.matches(':hover'))panel.close()}
@@ -47,21 +47,6 @@ options.forEach(k=>$('#'+k).checked=read(k)==='true')
 panel.oninput=apply
 $('#reset').onclick=()=>{size.value=100;options.forEach(k=>$('#'+k).checked=false);apply()}
 apply()
-const reserve = $('#reserve')
-if (reserve) {
-  let confirmed = false
-  reserve.onclick = () => {
-    confirmed = !confirmed
-    const label = reserve.querySelector('span')
-    const result = $('#result')
-    label.dataset.es = confirmed ? 'Repetir prueba' : 'Confirmar turno'
-    label.dataset.en = confirmed ? 'Try again' : 'Confirm appointment'
-    result.dataset.es = confirmed ? 'Turno confirmado. Terminaste la prueba.' : 'Pendiente de confirmación.'
-    result.dataset.en = confirmed ? 'Appointment confirmed. Demo complete.' : 'Waiting for confirmation.'
-    label.textContent = label.dataset[root.lang]
-    result.textContent = result.dataset[root.lang]
-  }
-}
 $('#talk').onclick=()=>$('#contact').showModal()
 function highlight(){
 if(page){
