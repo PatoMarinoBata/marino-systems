@@ -2,18 +2,87 @@ const $=q=>document.querySelector(q),all=q=>document.querySelectorAll(q),root=do
 function keep(k,v){try{localStorage.setItem(k,v)}catch{}}
 function read(k){try{return localStorage.getItem(k)}catch{}}
 const nav=$('#nav'),trigger=$('#menu')
+const groups=[...all('.group')]
+function disclosure(group,open){
+ const toggle=group.querySelector('button')
+ toggle.setAttribute('aria-expanded',String(open))
+ document.getElementById(toggle.getAttribute('aria-controls')).hidden=!open
+}
+function collapse(except){
+ groups.forEach(g=>{if(g!==except) disclosure(g,false)})
+}
 function menu(open){
+ collapse()
  nav.classList.toggle('open',open)
- trigger.setAttribute('aria-expanded',open)
+ trigger.setAttribute('aria-expanded',String(open))
  if(open)nav.querySelector('a').focus()
 }
 trigger.onclick=()=>menu(!nav.classList.contains('open'))
-document.addEventListener('click',e=>{if(!trigger.contains(e.target))menu(false)})
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){menu(false);trigger.focus()}})
-document.addEventListener('focusin',e=>{if(nav.classList.contains('open')&&!nav.contains(e.target)&&!trigger.contains(e.target))menu(false)})
-nav.querySelector('[href="/'+page+'"]').setAttribute('aria-current','page')
-$('#acc').onclick=()=>panel.showModal()
+groups.forEach(g=>{
+ const button=g.querySelector('button')
+ button.onclick=()=>{
+  collapse(g)
+  disclosure(g,button.getAttribute('aria-expanded')!=='true')
+ }
+ button.onkeydown=e=>{
+  if(e.key!=='ArrowDown')return
+  e.preventDefault()
+  collapse(g)
+  disclosure(g,true)
+  g.querySelector('a').focus()
+ }
+})
+function outside(e){
+ if(trigger.contains(e.target))return
+ if(!nav.contains(e.target))menu(false)
+ else collapse(e.target.closest('.group'))
+}
+document.addEventListener('click',outside)
+document.addEventListener('focusin',outside)
+document.addEventListener('keydown',e=>{
+ if(e.key!=='Escape'||panel.open)return
+ const opened=nav.querySelector('.group button[aria-expanded=true]')
+ if(opened){collapse();opened.focus()}
+ else if(nav.classList.contains('open')){menu(false);trigger.focus()}
+})
+const currentLink=nav.querySelector('[href="/'+page+'"]')
+currentLink.setAttribute('aria-current','page')
+currentLink.closest('.group')?.classList.add('active')
+const quick=$('.fast')
+function openACC(shortcuts=false){
+ quick.open=shortcuts
+ panel.showModal()
+ panel.scrollTop=0
+ if(shortcuts)quick.querySelector('summary').focus()
+}
+$('#acc').onclick=()=>openACC()
+$('#skipACC').onclick=()=>openACC(true)
 panel.addEventListener('click',e=>{if(e.target===panel)panel.close()})
+quick.addEventListener('keydown',e=>{
+ if(!quick.open||e.repeat||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||! /^[1-9]$/.test(e.key))return
+ const a=quick.querySelector('[aria-keyshortcuts="'+e.key+'"]')
+ if(a){e.preventDefault();a.click()}
+})
+quick.addEventListener('click',e=>{
+ const a=e.target.closest('a')
+ if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return
+ panel.close()
+ if(!a.hash)return
+ const target=document.getElementById(a.hash.slice(1))
+ if(!target)return
+ e.preventDefault()
+ if(location.hash!==a.hash)location.hash=a.hash
+ jump(target)
+})
+function jump(target){
+ if(target.matches('details'))target.open=true
+ const focus=target.matches('input,textarea,select')?target:target.querySelector('summary,a,button,input')||target
+ if(focus===target&&!focus.matches('input,textarea,select'))focus.tabIndex=-1
+ target.scrollIntoView({block:'start'})
+ focus.focus({preventScroll:true})
+ const rect=focus.getBoundingClientRect()
+ if(rect.bottom>innerHeight||rect.top<0)focus.scrollIntoView({block:'center'})
+}
 const en=()=>root.lang==='en'
 function language(english){
  root.lang=english?'en':'es'
@@ -26,11 +95,15 @@ function language(english){
  $('#close').ariaLabel=english?'Close':'Cerrar'
  trigger.ariaLabel=english?'Menu':'Menú'
  $('#acc').ariaLabel=english?'ACC · Accessibility':'ACC · Accesibilidad'
+ nav.ariaLabel=english?'Main navigation':'Navegación principal'
+ all('[data-alt-es]').forEach(img=>img.alt=english?img.dataset.altEn:img.dataset.altEs)
+ if($('#phone'))$('#phone').ariaLabel=english?'ACC phone demo':'Demostración de ACC en un teléfono'
+ if($('.lab'))$('.lab').ariaLabel=english?'Text size comparison':'Comparación de tamaños de letra'
  keep('lang',root.lang)
  updateDemo()
 }
 all('#lang button').forEach(b=>b.onclick=()=>language(b.lang==='en'))
-const size=$('#size'),opts=['dark','contrast','links','space','quiet']
+const size=$('#size'),opts=['dark','contrast','links','space','quiet','captions'].filter(k=>$('#'+k))
 function apply(){
  root.style.fontSize=size.value+'%'
  root.classList.toggle('large',+size.value>110)
@@ -48,10 +121,19 @@ panel.oninput=({target})=>{
 }
 $('#reset').onclick=()=>{opts.forEach(k=>$('#'+k).checked=false);size.value=100;apply()}
 apply()
+// Respond to browser default font size changes, including when ACC is at 100%.
+const textProbe=document.createElement('div')
+textProbe.className='measure-rem'
+textProbe.setAttribute('aria-hidden','true')
+document.body.append(textProbe)
+if('ResizeObserver' in window)new ResizeObserver(()=>{
+ root.classList.toggle('large',textProbe.getBoundingClientRect().width>18||+size.value>110)
+}).observe(textProbe)
 all('[data-pref]').forEach(b=>b.onclick=()=>b.setAttribute('aria-pressed',$('.glass').classList.toggle(b.dataset.pref)))
 const scale=$('#scale')
 function updateDemo(){
  if(!scale)return
+ scale.setAttribute('aria-valuetext',scale.value+'%')
  const before=$('.lab').classList.contains('before')
  const big=+scale.value>=150; $('.bill').classList.toggle('crowded',big)
  $('.bill').style.setProperty('--factor',scale.value/100)
@@ -95,7 +177,7 @@ if (page === 'como-trabajamos') {
 }
 
 const tryACC = $('#tryACC')
-if (tryACC) tryACC.onclick = () => panel.showModal()
+if (tryACC) tryACC.onclick = () => openACC()
 function follow(){
  const el=document.getElementById(location.hash.slice(1))
  if(el?.matches('details'))el.open=true

@@ -203,3 +203,162 @@ html:not(.quiet) .more:hover span:last-child{transform:translate(3px,-3px)}
 .before .crowded .fake{width:2.5em}
 .bill:not(.crowded){flex-wrap:wrap}
 .bill:not(.crowded) .fake{width:auto}
+
+/* Navigation and focus */
+[hidden]{display:none!important}
+.measure-rem{position:absolute;visibility:hidden;inset:0 auto auto 0;width:1rem;height:0;pointer-events:none}
+.skip:not(:focus){clip-path:inset(50%);width:1px;height:1px;padding:0;overflow:hidden}
+.skip:focus{max-width:90vw;border-radius:.6rem}
+:focus-visible{outline:3px solid #174cce;outline-offset:3px;box-shadow:0 0 0 3px white}
+:where(input,textarea,select,button,summary,a){scroll-margin-block:1rem}
+:where(nav a,.group button,#menu,#lang button,#acc,#close,.fast a,.caption summary,#reset){min-height:44px}
+#lang button{min-width:36px}
+#menu,#close{min-width:44px}
+nav{gap:clamp(1rem,2.2vw,2.5rem)}
+.group{position:relative}
+.group button{display:flex;align-items:center;gap:.38em;line-height:1.35;text-align:left;font-weight:inherit;padding-block:.7em}
+.group svg{flex:none}
+.group button[aria-expanded=true] svg{transform:rotate(180deg)}
+.group.active button,.group button:hover,.group button[aria-expanded=true]{color:var(--accent)}
+.group.active button{font-weight:720;text-decoration:underline;text-underline-offset:.65em}
+.group>div{position:absolute;left:-1.1rem;top:calc(100% + .25rem);padding:.55rem;min-width:14.5rem;background:var(--bg);border:1px solid var(--line);border-radius:1rem;box-shadow:0 16px 36px #30102820}
+.group a{display:block;border-radius:.55rem;padding:.88em .75em;line-height:1.4}
+.group a:hover,.group a:focus-visible{background:var(--paper);color:var(--accent)}
+.group a[aria-current]:after{display:none}
+nav.open{max-height:66dvh;overscroll-behavior:contain;grid-template-columns:minmax(0,1fr);font-size:1rem}
+nav.open .group>div{position:static;min-width:0;box-shadow:none;margin-bottom:.4rem;border:none;border-left:3px solid var(--accent);border-radius:0;background:var(--paper)}
+nav.open .group button{justify-content:space-between;width:100%;padding-block:.9rem}
+nav.open>a,.group{min-width:0}
+nav.open>a{border-bottom:1px solid var(--line)}
+nav.open .group.active button{text-underline-offset:.22em}
+.links :is(nav button,.fast a){text-decoration:underline}
+@media(min-width:1241px){html:not(.large) nav.open{display:flex;position:static;width:auto;padding:0;overflow:visible;box-shadow:none;gap:1rem}}
+/* Image descriptions */
+.figure{min-width:0;display:grid;grid-template-columns:minmax(0,1fr);align-content:start}
+.figure .photo{order:0;width:100%}
+.reverse .figure{order:-1}
+.caption{display:none;position:relative;border:none!important;z-index:1}
+.captions .caption{display:block}
+.caption summary,.fast summary{width:100%;font-size:1rem;gap:.65em;letter-spacing:-.01em;line-height:1.4;padding:.72em .9em;flex-wrap:nowrap}
+.caption summary{background:var(--bg);color:var(--accent);width:fit-content;border:1px solid var(--line);box-shadow:0 3px 10px #24102218;border-radius:1.4rem}
+.figure .caption{margin:-4.6rem 1rem 0}
+.caption p{font-size:1rem;max-width:100%;padding:1em;margin-top:1rem;background:var(--paper);border-radius:1rem}
+.scene .caption{margin-top:1.3rem;max-width:31rem}
+.scene .caption p{color:var(--tone);max-width:100%;background:var(--bg)}
+.caption summary span:first-child,.fast summary span:first-child{min-width:0;width:auto}
+.caption summary .plus,.fast .plus{width:auto;flex:none;margin-left:auto}
+.large .figure .caption,.space .figure .caption{margin:.85rem 0 0}
+@media(max-width:940px){.reverse .figure{order:0}.figure .caption{margin:.85rem 0 0}}
+/* ACC dialog */
+dialog{max-width:96vw;max-height:90dvh;overscroll-behavior:contain;scroll-padding-block:.7rem}
+dialog label:not(:first-of-type){display:flex;gap:.75em;align-items:center;min-height:44px;cursor:pointer}
+dialog label input[type=checkbox]{flex:none;margin:0}
+dialog label span{min-width:0}
+dialog label:first-of-type{display:block}
+dialog output{white-space:nowrap}
+#close{border:1px solid var(--line);border-radius:50%;line-height:1;margin-left:.3rem}
+.fast{clear:both;background:var(--paper);border:1px solid var(--line);border-radius:.9rem;margin-block:1rem}
+.fast p{font-size:.92rem;padding:0 .85rem;margin:.2rem 0 .55rem}
+.fast a{display:flex;align-items:center;gap:.6rem;padding:.65em .85em;line-height:1.4;color:var(--accent);font-weight:620;border-top:1px solid var(--line)}
+.fast kbd{font:inherit;font-size:.85em;border:1px solid;border-radius:.35em;padding:.1em .4em}
+.fast a span{min-width:0}
+.fast a:focus-visible{outline-offset:-3px}
+.large dialog{width:min(95vw,22rem);padding:clamp(12px,4vw,1rem)}
+.large #prefs{font-size:1.08rem}
+@media(max-width:560px){.large #close{float:none;display:block;margin:0 0 .35rem auto}.large dialog{font-size:.88rem}.large .fast :is(summary,a){padding:.55em;font-size:inherit}.large .fast p{font-size:inherit;padding:0 .5em}}
+/* Readability with system scaling and narrow screens */
+summary>*,.btn>*,.more>*,.tools,.photo,.figure,.bar>*,.copy,.lab,.screen,.device,.stagePhone,.plan,.fast,.contactgrid>*{min-inline-size:0}
+.bar,.tools,.end .wrap,footer .wrap,.actions{flex-wrap:wrap}
+.bar{padding-block:.5rem}
+.tools{margin-left:0}
+.brand{max-width:100%}
+.more,.btn{line-height:1.42;hyphens:auto}
+.btn span[aria-hidden],.more span[aria-hidden]{flex:none}
+.glass button{flex-wrap:wrap;row-gap:.25em;padding-block:.45em}
+.glass button i{flex-shrink:0}
+.glass button b{flex-shrink:0}
+.glass{max-width:100%}
+.glass .badge{max-width:100%;flex-wrap:wrap}
+.glass .badge svg{flex:none}
+.large .glass,.space .glass{margin-block:.5em}
+.space .device{aspect-ratio:auto;transform:none;border-radius:1.8em}
+.space .screen{padding:2em 0;border-radius:1.65em}
+.space .status{display:none}
+.large .bill,.bill:not(.crowded){flex-wrap:wrap}
+.bill:not(.crowded) .fake,.lab:not(.before) .fake{min-width:0;max-width:100%;padding-inline:.3em}
+.lab:not(.before) .bill{container-type:inline-size}
+.lab:not(.before) .fake{overflow-wrap:normal}
+@container (max-width: 5.6em){.lab:not(.before) .fake{padding-inline:0;border-radius:.55em;overflow-wrap:anywhere}}
+.lab label{gap:.35em}
+.large .before .bill .fake{min-width:0}
+.large .lab .switch button{padding:.5em .65em}
+.large .lab{padding:min(3vw,.65rem)}
+.large .plan{padding:min(2vw,.5rem)}
+:is(.large,.space) .copy h1,:is(.large,.space) h2,.large h1{hyphens:auto;line-height:1.18}
+.space :is(h1,h2,.copy h1){line-height:1.48}
+:is(.large,.space) .scene:before{background:#180f14eb}
+:is(.large,.space) .scene .wrap p{max-width:60ch}
+.large :is(.duo,.block,.quote,.intro,.end,.reach){padding-block:2rem}
+.large .bar{gap:.35rem}
+.large .bar,.large .wrap,.large .reach .wrap{width:92%}
+.large .tools{margin-left:auto}
+.large .process summary small{margin:0;max-width:100%}
+.large .block summary{align-items:start;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.45em;font-size:1rem}
+.large .block summary .number,.large .block summary small{grid-column:1/-1;width:100%}
+.large .block summary .plus{grid-area:2/2}
+.large .block summary span:nth-child(2){width:100%}
+.large .explain{padding-inline:0}
+.large .block summary span,.large .block summary small{hyphens:auto}
+@media(max-width:560px){
+ .large .tools{width:100%;gap:0}
+ .large .tools #acc{padding:.55em}
+ .large #menu{padding:4px}
+ .large .brand{flex-direction:row;align-items:center;gap:.2em}
+ .large .brand svg{display:block}
+ .large .hero p,.large p{font-size:1rem}
+ .large .copy h1,.large h2{font-size:1.2rem}
+ .large .copy,.large .end h2{hyphens:auto}
+ .large .actions{gap:.6rem}
+ .large .btn,.large .more{font-size:.93rem;gap:.35em;padding-inline:.55em}
+ .large .glass button span{flex:1 1 100%;order:-1}
+ .large .glass button{padding-block:.7em}
+ .large .lab .switch button{font-size:.9rem}
+ .large .glass strong{hyphens:auto}
+ .large .reach form{padding:.4rem}
+ .large .reach :is(input,select,textarea){padding-inline:.28em}
+ footer .wrap{gap:1rem;flex-direction:column;align-items:start}
+ footer .wrap>a{max-width:100%}
+}
+@media(max-width:370px){
+ .bar{width:95%;gap:.2rem}
+ .tools{gap:0}
+ #menu{padding:.3rem}
+ .tools #acc{padding:.62em}
+ .bar .brand{font-size:.88rem}
+ .lab{padding:.72rem}
+ .plan{padding:.65rem}
+ .large .lab .bill{font-size:calc(.57rem * var(--factor))}
+ .large #prefs{font-size:1rem}
+}
+.reach input,.reach select,.reach textarea{scroll-margin-block:12dvh;max-width:100%}
+.reach textarea{min-height:5em;max-height:50dvh}
+.reach :is(label,input,select,textarea){line-height:1.45}
+.reach .issues{border:2px solid var(--wine);padding:.8rem;border-radius:.7rem;margin-top:1rem}
+.issues a{display:block;text-decoration:underline;text-underline-offset:.15em;padding-block:.5em;color:var(--wine)}
+.reach .error:not(:empty){padding-block:.3em}
+.reach .issues h3{font-size:1rem}
+.contrast :is(.lab,.plan,.device,.glass button,.btn,.switch button,.caption summary){border:1px solid}
+.contrast .screen{background:#000}
+.contrast .glass button i{border:1px solid;background:black}
+.contrast .glass button i:before{background:var(--text)}
+.contrast .glass button[aria-pressed=true] i{background:var(--text)}
+.contrast .glass button[aria-pressed=true] i:before{background:black}
+.contrast :is(.more,.caption p,.scene .caption p){color:var(--text)}
+@media(forced-colors:active){.glass button i,.glass button i:before,.btn,#acc{border:1px solid ButtonText}.glass button[aria-pressed=true] i{outline:2px solid Highlight}}
+.choices{margin:0;padding:0;min-width:0;border:none}
+.choices legend{padding:0;font-weight:680;margin-bottom:.45em}
+.choices label{display:flex;align-items:center;gap:.65em;font-weight:450;line-height:1.45;margin:0;min-height:46px;border-top:1px solid var(--line);padding-block:.55em;cursor:pointer}
+.choices span{min-width:0}
+.reach .choices input[type=radio]{accent-color:var(--wine);width:1.15em;height:1.15em;min-height:0;flex:none;margin:0}
+.choices:has(:checked) label:has(:checked){font-weight:690;color:var(--wine)}
+.reach .choices[aria-invalid=true]{border:none;border-inline-start:.18em solid var(--wine);padding-inline-start:.4em}
