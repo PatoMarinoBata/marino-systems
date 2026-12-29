@@ -21,6 +21,10 @@ description.content=en?'Accessibility audits and development for websites and ap
 if(page==='nosotros'){
  document.title='Marino Systems | '+(en?'About us':'Nosotros')
  description.content=en?'Marino Systems develops software, starting with digital accessibility audits, code fixes and ACC.':'En Marino Systems desarrollamos software. Empezamos por la accesibilidad digital, con auditorías, mejoras en código y ACC.'
+}else if(page==='impacto-social'){
+ document.querySelector('.socialcover img').alt=en?'Illustration of a designer using a wheelchair showing a colleague a design on screen.':'Ilustración de una diseñadora en silla de ruedas que le muestra a un colega una propuesta en pantalla.'
+ document.title=(en?'Social impact':'Impacto social')+' | Marino Systems'
+ description.content=en?'We design for independence, support equal job opportunities and offer free or deeply discounted audits to nonprofits and our first clients.':'Diseñamos para la autonomía, defendemos la igualdad de oportunidades y ofrecemos auditorías gratuitas o con grandes descuentos a organizaciones sin fines de lucro y primeros clientes.'
 }else if(page==='acc'){
  document.title=en?'ACC · Accessibility button | Marino Systems':'ACC · Botón de accesibilidad | Marino Systems'
  description.content=en?'Explore the Marino Systems accessibility button and why every ACC implementation starts with an audit.':'ACC es el botón de accesibilidad de Marino Systems. Conocé sus funciones y por qué cada implementación empieza con una auditoría.'
@@ -63,7 +67,7 @@ if(page){
 let current='inicio'
 for(const id of ['servicios','metodo','impacto','contacto'])if($('#'+id).getBoundingClientRect().top<=innerHeight*.36)current=id
 if(scrollY>0&&scrollY+innerHeight>=document.documentElement.scrollHeight-1)current='contacto'
-document.querySelectorAll('nav a').forEach(a=>(a.hash==='#'+current || current==='metodo' && a.pathname==='/como-trabajamos' || current==='servicios' && a.pathname==='/servicios')?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'))
+document.querySelectorAll('nav a').forEach(a=>(a.hash==='#'+current || current==='impacto' && a.pathname==='/impacto-social' || current==='metodo' && a.pathname==='/como-trabajamos' || current==='servicios' && a.pathname==='/servicios')?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'))
 }
 addEventListener('scroll',highlight)
 highlight()
