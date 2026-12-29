@@ -10,7 +10,7 @@ function menu(open){
 trigger.onclick=()=>menu(!nav.classList.contains('open'))
 document.addEventListener('click',e=>{if(!trigger.contains(e.target))menu(false)})
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){menu(false);trigger.focus()}})
-document.addEventListener('focusin',e=>{if(!nav.contains(e.target)&&!trigger.contains(e.target))menu(false)})
+document.addEventListener('focusin',e=>{if(nav.classList.contains('open')&&!nav.contains(e.target)&&!trigger.contains(e.target))menu(false)})
 nav.querySelector('[href="/'+page+'"]').setAttribute('aria-current','page')
 $('#acc').onclick=()=>panel.showModal()
 panel.addEventListener('click',e=>{if(e.target===panel)panel.close()})
@@ -53,7 +53,7 @@ const scale=$('#scale')
 function updateDemo(){
  if(!scale)return
  const before=$('.lab').classList.contains('before')
- const big=+scale.value>=150
+ const big=+scale.value>=150; $('.bill').classList.toggle('crowded',big)
  $('.bill').style.setProperty('--factor',scale.value/100)
  $('#pct').textContent=scale.value+'%'
  $('#result').textContent=(before&&big?(en()?'The label breaks into fragments.':'La palabra queda partida.'):en()?'The full label stays readable.':'La palabra se lee completa.')

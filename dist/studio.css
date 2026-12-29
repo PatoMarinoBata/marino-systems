@@ -187,3 +187,19 @@ html:not(.quiet) .more:hover span:last-child{transform:translate(3px,-3px)}
 @media(max-width:390px){.before .bill strong{font-size:.85em}.bill .fake{padding-inline:.35em}.plan{padding:.85rem}}
 @media(min-width:941px) and (max-width:1160px){.hero h1{font-size:6.2vw}.hero .actions{gap:1rem;font-size:.92rem}}
 @media(min-width:941px){.large .copy{max-width:1000px}}
+.glass button b{flex:0 0 1.5em;white-space:nowrap;text-align:center}
+.glass button span{min-width:0}
+.glass button:nth-last-child(2) b{font-size:0;border-radius:50%;width:15px;height:15px;flex-basis:15px;background:linear-gradient(90deg,currentColor 50%,transparent 50%);border:1.6px solid currentColor;margin-inline:3px}
+.glass button{min-height:max(44px,3.7em)}
+@media(max-width:420px){
+ .device{width:min(250px,73vw);font-size:13px}
+ .glass{padding:1em .8em}
+ .glass strong{font-size:1.52em}
+}
+@media(max-width:360px){.device{font-size:12px}}
+@media(max-width:940px){.large .hero .wrap,.large .pair .wrap{padding-block:1.8rem}}
+@media(max-width:560px){.large .device{font-size:.85rem}.large .glass strong{font-size:1em}.large .glass button{font-size:1em}}
+@media(min-width:941px){.hero .copy{padding-right:2vw}}
+.before .crowded .fake{width:2.5em}
+.bill:not(.crowded){flex-wrap:wrap}
+.bill:not(.crowded) .fake{width:auto}
