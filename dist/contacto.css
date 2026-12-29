@@ -1,0 +1,32 @@
+.reach{--card:#fffaf6;--border:#957880;--wine:#791332;--muted:#654953}
+.reach .wrap{width:89%;max-width:79rem}
+.contactgrid{display:grid;grid-template-columns:minmax(0,38fr) minmax(0,56fr);grid-template-rows:auto auto auto 1fr;column-gap:6%;align-items:start}
+.reach h1{font-size:clamp(2.75rem,4.8vw,4.8rem);letter-spacing:-.055em;margin:.38em 0}
+.reach em{display:block;font:italic 1.06em/1.06 Georgia,serif;color:var(--wine)}
+.reach h2{margin:0 0 .5rem;font-size:1.6rem}
+.direct{margin-top:1.7rem;line-height:1.6}
+.direct a,.backup{display:inline-block;font-weight:700;color:var(--wine);text-decoration:underline;text-underline-offset:.25em;margin-bottom:1rem}
+.backup[hidden]{display:none}
+.direct hr{border:none;border-top:1px solid var(--border);margin:2rem 0}
+.reach form{grid-area:1/2/5/3;background:var(--card);border:1px solid var(--border);border-radius:1.4rem;padding:clamp(1.15rem,2.6vw,2.7rem);line-height:1.5}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem 1.25rem;margin:1.35rem 0 .75rem}
+.half{display:flex;flex-direction:column}
+.half label{flex:1}
+.wide{grid-column:1/-1;min-width:0}
+.reach label{margin:0 0 .35rem;font-weight:680}
+.reach small{font-size:.9rem;font-weight:400;color:var(--muted)}
+.reach :is(input,select,textarea){font:inherit;color:inherit;background:var(--card);width:100%;min-width:0;height:auto;min-height:3rem;border:1px solid var(--border);border-radius:.6rem;padding:.6rem .75rem;margin:0}
+.reach textarea{resize:vertical}
+.reach :is(.error,#feedback){color:var(--wine);font-weight:650}
+.reach [aria-invalid=true]{border:2px solid var(--wine)}
+.reach form p{color:var(--muted);font-size:.96rem}
+#hint:not(:empty),#mode:not(:empty){margin-top:.55rem}
+.reach .btn,#feedback:not(:empty),.backup{margin-top:1rem}
+.dark .reach{--card:#352932;--border:#b296a6;--wine:#ffbfce;--muted:#f2dbe5}
+.contrast .reach{--card:black;--border:var(--text);--wine:var(--text);--muted:var(--text);color-scheme:dark}
+.large .contactgrid,.large .fields{display:block}
+.large .reach form,.large .fields>div{margin-top:1.25rem}
+.large .reach h1{font-size:1.55rem}
+.space .reach :is(h1,h2,em,p,label){line-height:1.8}
+@media(max-width:56rem){.contactgrid{display:block}.reach form{margin-top:2rem}}
+@media(max-width:38rem){.fields{grid-template-columns:minmax(0,1fr)}.reach h1{font-size:2.5rem}}

@@ -1,0 +1,12 @@
+{
+ "name":"marino-systems",
+ "main":"worker.mjs",
+ "compatibility_date":"2026-01-15",
+ "assets":{"directory":"./dist","binding":"ASSETS","run_worker_first":["/api/contact"]},
+ "keep_vars":true,
+ "ratelimits":[
+  {"name":"BY_IP","namespace_id":"738401","simple":{"limit":4,"period":60}},
+  {"name":"BY_MAIL","namespace_id":"738402","simple":{"limit":1,"period":60}},
+  {"name":"TOTAL","namespace_id":"738403","simple":{"limit":12,"period":60}}
+ ]
+}

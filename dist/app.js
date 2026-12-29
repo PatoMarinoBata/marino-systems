@@ -58,7 +58,7 @@ panel.oninput=({target})=>{
 }
 $('#reset').onclick=()=>{size.value=100;options.forEach(k=>$('#'+k).checked=false);apply()}
 apply()
-$('#talk').onclick=()=>$('#contact').showModal()
+
 function highlight(){
 if(page){
  document.querySelector('nav a[href="/'+page+'"]').setAttribute('aria-current','page')
@@ -67,7 +67,7 @@ if(page){
 let current='inicio'
 for(const id of ['servicios','metodo','impacto','contacto'])if($('#'+id).getBoundingClientRect().top<=innerHeight*.36)current=id
 if(scrollY>0&&scrollY+innerHeight>=document.documentElement.scrollHeight-1)current='contacto'
-document.querySelectorAll('nav a').forEach(a=>(a.hash==='#'+current || current==='impacto' && a.pathname==='/impacto-social' || current==='metodo' && a.pathname==='/como-trabajamos' || current==='servicios' && a.pathname==='/servicios')?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'))
+document.querySelectorAll('nav a').forEach(a=>(a.hash==='#'+current || current==='contacto' && a.pathname==='/contacto' || current==='impacto' && a.pathname==='/impacto-social' || current==='metodo' && a.pathname==='/como-trabajamos' || current==='servicios' && a.pathname==='/servicios')?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'))
 }
 addEventListener('scroll',highlight)
 highlight()
