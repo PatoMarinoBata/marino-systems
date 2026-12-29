@@ -21,6 +21,9 @@ description.content=en?'Accessibility audits and development for websites and ap
 if(page==='nosotros'){
  document.title='Marino Systems | '+(en?'About us':'Nosotros')
  description.content=en?'Marino Systems develops software, starting with digital accessibility audits, code fixes and ACC.':'En Marino Systems desarrollamos software. Empezamos por la accesibilidad digital, con auditorías, mejoras en código y ACC.'
+}else if(page==='acc'){
+ document.title=en?'ACC · Accessibility button | Marino Systems':'ACC · Botón de accesibilidad | Marino Systems'
+ description.content=en?'Explore the Marino Systems accessibility button and why every ACC implementation starts with an audit.':'ACC es el botón de accesibilidad de Marino Systems. Conocé sus funciones y por qué cada implementación empieza con una auditoría.'
 }else if(page){
  const label=document.querySelector('.detail .label').textContent
  document.title='Marino Systems | '+label
@@ -33,7 +36,7 @@ keep('lang',root.lang)
 }
 document.querySelectorAll('#lang button').forEach(b=>b.onclick=()=>language(b.lang==='en'))
 language(read('lang')==='en')
-const options=['links','contrast','space'],size=$('#size')
+const options=['dark','links','contrast','space'],size=$('#size')
 function apply(){
 size.setAttribute("aria-valuetext",size.value+"%")
 root.style.fontSize=size.value+'%'
@@ -44,7 +47,11 @@ for(const key of options){let val=$('#'+key).checked;root.classList.toggle(key,v
 }
 size.value=read('size')||100
 options.forEach(k=>$('#'+k).checked=read(k)==='true')
-panel.oninput=apply
+panel.oninput=({target})=>{
+ if(target.checked && target.id==="dark") $("#contrast").checked=false
+ if(target.checked && target.id==="contrast") $("#dark").checked=false
+ apply()
+}
 $('#reset').onclick=()=>{size.value=100;options.forEach(k=>$('#'+k).checked=false);apply()}
 apply()
 $('#talk').onclick=()=>$('#contact').showModal()

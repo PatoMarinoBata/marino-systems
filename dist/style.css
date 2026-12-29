@@ -98,3 +98,19 @@ html.contrast :is(#acc,dialog,nav a[aria-current]){border-color:var(--text)}
 html.contrast :is(#acc,.btn){background:black}
 html.contrast :is(#acc,.btn):hover{background:#303030}
 html.contrast input{accent-color:#ffed69}
+@media(min-width:70.01rem){nav{gap:1.04vw;padding-left:1.1vw;font-size:clamp(.83rem,1.02vw,1.1rem)}}
+.actionACC{display:inline-flex;gap:.6em;align-items:center;font-weight:700;text-decoration:underline;text-underline-offset:.22em;line-height:1.5;padding:.7em 0;margin-top:.65em;color:#781332}
+#producto .actionACC{margin-inline:1em}
+html.contrast .actionACC{color:var(--text)}
+html.dark:not(.contrast){--bg:#1c171d;--ink:#fff5eb;--light:#ffc0ce;color:#fff5eb;color-scheme:dark}
+.dark:not(.contrast) :is(.paper,.hero,#producto,.seal,.letter,.commitment){background:#282027;color:var(--ink)}
+.dark:not(.contrast) :is(.tiles section,article,.demo,#sample,.faq,.keydemo){background:#372c33;color:var(--ink);border-color:#826570;box-shadow:none}
+.dark:not(.contrast) :is(.company,.process,.faq,#producto,.accpage){--wine:#ffb6c7;--muted:#edd8dc;--rule:#947881;--wash:#43303a}
+.dark:not(.contrast) :is(.label,.hero .label,em,.actionACC,.storylink,.detail strong,.company h2,.tileicon,#servicios h3 a:hover,.alt,.seal .label){color:#ffbdce}
+.dark:not(.contrast) .btn{border-color:#ffc5d2}
+.dark:not(.contrast) .hero:before{mask-image:linear-gradient(90deg,transparent,#000 15%)}
+.dark:not(.contrast) .choices input{accent-color:#ffbdce}
+.dark:not(.contrast) .tileicon svg{color:#731436}
+.dark:not(.contrast) .demo:has(#sample-night:checked) #sample{background:black;color:#fff6e5}
+.dark:not(.contrast) [open] .plus{color:#201a21}
+.dark:not(.contrast) .hero:after,.dark:not(.contrast) #servicios:before,.dark:not(.contrast) #servicios:after{display:none}
