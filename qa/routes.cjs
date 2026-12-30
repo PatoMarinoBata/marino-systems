@@ -4,7 +4,7 @@ module.exports=async(browser,base)=>{
  p.setDefaultTimeout(5000)
  const live=base.startsWith('https')
  const errors=[]
- p.on('pageerror',e=>errors.push(e.message))
+ p.on('pageerror',e=>{console.log('Page error',p.url(),e.message);errors.push(e.message)})
  await p.route('**/api/contact',r=>r.fulfill({json:{ready:true}}))
  for(const slug of ['','about-us','services','acc','what-we-do','social-impact','contact','examples']){
   const path='en/'+slug
@@ -15,6 +15,8 @@ module.exports=async(browser,base)=>{
   }
   assert.equal(new URL(p.url()).pathname,'/'+path)
   assert.equal(await p.locator('#nav a[href^="/en/"]').count(),8)
+  console.log('Nav',p.url(),await p.locator('body').getAttribute('data-page'),await p.locator('script[src*=studio]').getAttribute('src'))
+  await p.locator('#nav [aria-current]').waitFor({state:'attached'})
   assert.equal(await p.locator('#nav [aria-current]').count(),1)
   if(slug==='contact'){
    assert.equal(await p.locator('#f-topic').inputValue(),'auditoria')
