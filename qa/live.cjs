@@ -8,6 +8,13 @@ const assert=require('node:assert/strict')
  p.on('pageerror',e=>errors.push(e.message))
  await p.route('**/api/contact',r=>r.request().method()==='GET'?r.continue():r.abort())
  const url='https://marinosystems.org/'
+ for(let i=0;i<18;i++){
+  await p.goto(url)
+  if(await p.locator('script[src*="studio.js?v=3"]').count())break
+  await p.waitForTimeout(5000)
+ }
+ assert(await p.locator('script[src*="studio.js?v=3"]').count())
+ await require('./wide.cjs')(browser,url)
  await p.goto(url)
  await p.locator('#skipACC').waitFor({state:'attached'})
  const urls=await p.locator('#nav a').evaluateAll(links=>links.map(a=>a.href))
