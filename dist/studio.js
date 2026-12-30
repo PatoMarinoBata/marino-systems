@@ -106,7 +106,7 @@ all('#lang button').forEach(b=>b.onclick=()=>language(b.lang==='en'))
 const size=$('#size'),opts=['dark','contrast','links','space','quiet','captions'].filter(k=>$('#'+k))
 function apply(){
  root.style.fontSize=size.value+'%'
- root.classList.toggle('large',+size.value>110)
+ fitLayout()
  $('dialog output').textContent=size.value+'%'
  size.setAttribute('aria-valuetext',size.value+'%')
  keep('size',size.value)
@@ -121,14 +121,22 @@ panel.oninput=({target})=>{
 }
 $('#reset').onclick=()=>{opts.forEach(k=>$('#'+k).checked=false);size.value=100;apply()}
 apply()
-// Respond to browser default font size changes, including when ACC is at 100%.
+// Watch browser font changes independently of ACC and viewport resize.
 const textProbe=document.createElement('div')
 textProbe.className='measure-rem'
 textProbe.setAttribute('aria-hidden','true')
 document.body.append(textProbe)
-if('ResizeObserver' in window)new ResizeObserver(()=>{
- root.classList.toggle('large',textProbe.getBoundingClientRect().width>18||+size.value>110)
-}).observe(textProbe)
+if('ResizeObserver' in window)new ResizeObserver(fitLayout).observe(textProbe)
+addEventListener('resize',fitLayout)
+function fitLayout(){
+ const rem=parseFloat(getComputedStyle(root).fontSize)
+ const room=innerWidth/rem
+ const enlarged=rem>18||+size.value>110
+ root.classList.toggle('large',enlarged&&room<64)
+ const folded=innerWidth<=1240||room<72
+ if(root.classList.contains('folded')!==folded)menu(false)
+ root.classList.toggle('folded',folded)
+}
 all('[data-pref]').forEach(b=>b.onclick=()=>b.setAttribute('aria-pressed',$('.glass').classList.toggle(b.dataset.pref)))
 const scale=$('#scale')
 function updateDemo(){

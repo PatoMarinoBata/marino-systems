@@ -3,6 +3,7 @@ const assert=require('node:assert/strict')
 const files=require('node:fs').readdirSync('dist').filter(f=>f.endsWith('.html'))
 ;(async()=>{
  const browser=await chromium.launch()
+ await require('./wide.cjs')(browser,'http://127.0.0.1:8933/index.html')
  const p=await browser.newPage({reducedMotion:'reduce'})
  p.setDefaultTimeout(3000)
  const failures=[]
