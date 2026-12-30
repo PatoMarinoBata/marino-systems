@@ -6,6 +6,12 @@ module.exports=async(browser,base)=>{
  assert.equal(await p.locator('.hero h1').innerText().then(t=>t.replace(/\s+/g,' ').trim()),'Cada página, a tu medida.')
  assert.deepEqual(await p.locator('.actions a').evaluateAll(a=>a.slice(0,2).map(e=>e.pathname)),['/como-trabajamos','/clientes'])
  await p.goto(base+(live?'clientes':'clientes.html'))
+ if(live)for(let attempt=0;attempt<15;attempt++){
+  console.log("Examples",p.url(),await p.title(),await p.locator("script[src*=studio]").first().getAttribute("src"),await p.locator("[data-case]").count())
+  if(await p.locator("[data-case]").count()===2)break
+  await p.waitForTimeout(4000)
+  await p.reload()
+ }
  await p.evaluate(()=>document.fonts.ready)
  for(const width of [1440,390,320]){
   await p.setViewportSize({width,height:800})
