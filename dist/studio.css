@@ -134,8 +134,8 @@ dialog input[type=checkbox]{width:1.2em;height:1.2em;vertical-align:middle;margi
 .large .lab,.large .plan{padding:.6rem}
 .large .bill{font-size:calc(.65rem * var(--factor))}
 .large #acc{padding:.65em}
-.large #menu{display:block}
-.large nav{display:none}
+.folded #menu{display:block}
+.folded nav{display:none}
 @media(max-width:1240px){#menu{display:block}nav{display:none}.tools{gap:.9rem}}
 nav.open,.large nav.open{position:absolute;top:100%;left:0;width:100%;display:grid;gap:0;max-height:70dvh;overflow:auto;padding:1rem 6% 2rem;background:var(--bg);box-shadow:0 25px 40px #290f261c}
 @media(max-width:940px){
@@ -232,7 +232,7 @@ nav.open>a,.group{min-width:0}
 nav.open>a{border-bottom:1px solid var(--line)}
 nav.open .group.active button{text-underline-offset:.22em}
 .links :is(nav button,.fast a){text-decoration:underline}
-@media(min-width:1241px){html:not(.large) nav.open{display:flex;position:static;width:auto;padding:0;overflow:visible;box-shadow:none;gap:1rem}}
+@media(min-width:1241px){html:not(.folded) nav.open{display:flex;position:static;width:auto;padding:0;overflow:visible;box-shadow:none;gap:1rem}}
 /* Image descriptions */
 .figure{min-width:0;display:grid;grid-template-columns:minmax(0,1fr);align-content:start}
 .figure .photo{order:0;width:100%}
@@ -300,7 +300,14 @@ summary>*,.btn>*,.more>*,.tools,.photo,.figure,.bar>*,.copy,.lab,.screen,.device
 :is(.large,.space) .scene .wrap p{max-width:60ch}
 .large :is(.duo,.block,.quote,.intro,.end,.reach){padding-block:2rem}
 .large .bar{gap:.35rem}
-.large .bar,.large .wrap,.large .reach .wrap{width:92%}
+.large .bar,.large .wrap,.large .reach .wrap{width:min(92%,48rem)}
+.large .lab{width:min(100%,30rem);margin-inline:auto}
+@media(min-width:941px){
+ .large .hero h1{font-size:clamp(1.85rem,6vw,3.6rem)}
+ .large h2{font-size:clamp(1.6rem,4vw,2.7rem)}
+ html:not(.large) .wrap:not(.bar){width:min(87%,clamp(1320px,82.5rem,1920px))}
+ html:not(.large) .bar{width:min(93%,clamp(1520px,95rem,2160px))}
+}
 .large .tools{margin-left:auto}
 .large .process summary small{margin:0;max-width:100%}
 .large .block summary{align-items:start;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.45em;font-size:1rem}
