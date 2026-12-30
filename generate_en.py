@@ -32,6 +32,8 @@ for src in dist.glob('*.html'):
         assert not len(n)
         n.set('data-es',n.text or '')
         n.text=n.get('data-en')
+    for n in doc.xpath("//noscript"): n.text="Email us at contacto@marinosystems.org."
+    for n in doc.xpath('//*[@id="draft"]'): n.text="Email"
     for n in doc.xpath('//img[@data-alt-en]'): n.set('alt',n.get('data-alt-en'))
     for n in doc.xpath('//*[@aria-label]'):
         label=n.get('aria-label')
