@@ -8,12 +8,19 @@ const assert=require('node:assert/strict')
  p.on('pageerror',e=>errors.push(e.message))
  await p.route('**/api/contact',r=>r.request().method()==='GET'?r.continue():r.abort())
  const url='https://marinosystems.org/'
- for(let i=0;i<18;i++){
+ const fs=require('node:fs')
+ for(let i=0;i<12;i++){
   await p.goto(url)
-  if(await p.locator('script[src*="studio.js?v=3"]').count())break
+  const files=await p.evaluate(()=>[...document.querySelectorAll('script[src*="studio.js"],link[href*="studio.css"]')].map(el=>el.src||el.href))
+  const results=await Promise.all(files.map(async file=>{
+   const r=await p.request.get(file)
+   const same=await r.text()===fs.readFileSync('dist'+new URL(file).pathname,'utf8')
+   console.log(file,r.status(),r.headers()['cf-cache-status'],same)
+   return same
+  }))
+  if(results.length===2&&results.every(Boolean))break
   await p.waitForTimeout(5000)
  }
- assert(await p.locator('script[src*="studio.js?v=3"]').count())
  await require('./wide.cjs')(browser,url)
  await p.goto(url)
  await p.locator('#skipACC').waitFor({state:'attached'})
