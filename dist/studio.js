@@ -142,11 +142,18 @@ const scale=$('#scale')
 function updateDemo(){
  if(!scale)return
  scale.setAttribute('aria-valuetext',scale.value+'%')
- const before=$('.lab').classList.contains('before')
- const big=+scale.value>=150; $('.bill').classList.toggle('crowded',big)
- $('.bill').style.setProperty('--factor',scale.value/100)
  $('#pct').textContent=scale.value+'%'
- $('#result').textContent=(before&&big?(en()?'The label breaks into fragments.':'La palabra queda partida.'):en()?'The full label stays readable.':'La palabra se lee completa.')
+ const lab=$('.lab')
+ lab.style.setProperty('--demo-scale',scale.value/100)
+ const note=$('#delivery:not([hidden]) .note')
+ const action=$('.sampleAction')
+ const clipped=note&&note.scrollHeight>note.clientHeight+1
+ const split=!note&&action.clientHeight>parseFloat(getComputedStyle(action).lineHeight)*2.2
+ const msg=note
+  ?clipped?['El mensaje se corta antes del final.','The last part of the message is cut off.']:['Se lee el mensaje completo, incluido el código de retiro.','The whole message fits, including the pickup code.']
+  :split?['La palabra «Cambiar» se parte en varias líneas.','The word “Change” breaks across lines.']:['La palabra «Cambiar» se lee completa.','The word “Change” fits on one line.']
+ const result=msg[en()?1:0]
+ if($('#result').textContent!==result)$('#result').textContent=result
 }
 if(scale){
  scale.oninput=updateDemo
@@ -155,6 +162,17 @@ if(scale){
   $('.lab').classList.toggle('before',b.dataset.mode==='before')
   updateDemo()
  })
+ all('[data-case]').forEach(b=>b.onclick=()=>{
+  all('[data-case]').forEach(el=>el.setAttribute('aria-pressed',el===b))
+  $('#subscription').hidden=b.dataset.case!=='plan'
+  $('#delivery').hidden=b.dataset.case!=='delivery'
+  updateDemo()
+ })
+ if('ResizeObserver' in window){
+  const observer=new ResizeObserver(updateDemo)
+  all('.sampleAction,.note,.plan').forEach(el=>observer.observe(el))
+ }
+ document.fonts.ready.then(updateDemo)
 }
 language(read('lang')==='en')
 if (page === 'como-trabajamos') {

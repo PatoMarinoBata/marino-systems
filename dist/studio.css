@@ -369,3 +369,28 @@ summary>*,.btn>*,.more>*,.tools,.photo,.figure,.bar>*,.copy,.lab,.screen,.device
 .reach .choices input[type=radio]{accent-color:var(--wine);width:1.15em;height:1.15em;min-height:0;flex:none;margin:0}
 .choices:has(:checked) label:has(:checked){font-weight:690;color:var(--wine)}
 .reach .choices[aria-invalid=true]{border:none;border-inline-start:.18em solid var(--wine);padding-inline-start:.4em}
+
+/* Interactive examples */
+.cases{padding-block:clamp(1.6rem,4vw,4rem);gap:clamp(1.25rem,4vw,4rem)}
+.cases h1{font-size:clamp(1.8rem,3.1vw,3rem);letter-spacing:-.045em;line-height:1.12}
+.cases .label{margin-bottom:1rem}
+.cases p{margin-top:.8em;font-size:1.06rem;max-width:38ch}
+.caseList{margin-top:1.4rem;display:grid;gap:.45rem}
+.caseList button{display:flex;align-items:baseline;text-align:left;gap:.9em;border-radius:.9rem;padding:.9em;line-height:1.4;border:1px solid var(--line);min-height:48px}
+.caseList button span:first-child{color:var(--accent);font-variant-numeric:tabular-nums}
+.caseList [aria-pressed=true]{background:var(--paper);border-color:var(--accent);font-weight:670;box-shadow:inset 4px 0 var(--accent)}
+.caseList button:hover{text-decoration:underline}
+.lab{width:100%;max-width:36rem;justify-self:center;margin-inline:auto;padding:clamp(1rem,2.4vw,2.2rem)}
+.lab .plan{max-width:20rem;margin:1.25rem auto;padding:1rem;border:1px solid var(--line)}
+.sampleRow,.note{margin-top:.55em;font-size:calc(.96rem * var(--demo-scale,1.5));line-height:1.4}
+.sampleRow{display:flex;align-items:center;justify-content:space-between;gap:.65rem;flex-wrap:wrap}
+.sampleRow strong{letter-spacing:-.025em;min-width:0}
+.sampleAction{background:var(--accent);color:var(--light);font-size:.93em;text-align:center;padding:.48em .78em;border-radius:.9em;min-width:0;max-width:100%}
+.before .sampleRow{flex-wrap:nowrap}
+.before .sampleRow strong{flex:none;max-width:68%}
+.before .sampleAction{padding-inline:min(.78em,3%);overflow-wrap:anywhere}
+.before .note{max-height:4.2rem;overflow:hidden}
+.lab #result{min-height:3.2em;font-size:.96rem}
+.large .sampleRow,.large .note{font-size:calc(.8rem * var(--demo-scale,1.5))}
+.large .sampleAction{padding-inline:.28em}
+@media(max-width:940px){.cases .copy{width:100%;max-width:36rem;margin:auto}.cases{gap:1.4rem}.cases .label{margin-bottom:.6rem}.caseList{margin-top:1rem}.caseList button{padding:.65em}}
