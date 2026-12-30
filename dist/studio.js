@@ -45,7 +45,32 @@ document.addEventListener('keydown',e=>{
  if(opened){collapse();opened.focus()}
  else if(nav.classList.contains('open')){menu(false);trigger.focus()}
 })
-const currentLink=nav.querySelector('[href="/'+page+'"]')
+const routes={'':'/en/',servicios:'/en/services','como-trabajamos':'/en/what-we-do',clientes:'/en/examples',acc:'/en/acc',nosotros:'/en/about-us','impacto-social':'/en/social-impact',contacto:'/en/contact'}
+const topics={auditoria:'audit',mejoras:'improvements',ong:'nonprofit',trabajo:'careers',colaborar:'partnership',acc:'acc',otro:'other'}
+function topicES(params){
+ return params.get('tema')||Object.keys(topics).find(k=>topics[k]===params.get('topic'))
+}
+function localizedURL(input,english){
+ const url=new URL(input,location.href)
+ const key=Object.keys(routes).find(k=>url.pathname==='/'+k||url.pathname===routes[k])
+ if(key===undefined)return input
+ url.pathname=english?routes[key]:'/'+key
+ const topic=topicES(url.searchParams)
+ if(key==='contacto'&&topic&&Object.hasOwn(topics,topic)){
+  url.searchParams.delete(english?'tema':'topic')
+  url.searchParams.set(english?'topic':'tema',english?topics[topic]:topic)
+ }
+ if(key==='impacto-social'&&['#trabajo','#careers'].includes(url.hash))url.hash=english?'careers':'trabajo'
+ return url.pathname+url.search+url.hash
+}
+function localizeLinks(english){
+ all('a[href^="/"]').forEach(a=>a.setAttribute('href',localizedURL(a.href,english)))
+ const url=new URL(location.href)
+ url.pathname='/'+page
+ const next=localizedURL(url,english)
+ if(location.pathname+location.search+location.hash!==next)history.replaceState(history.state,'',next)
+}
+const currentLink=[...nav.querySelectorAll('a')].find(a=>localizedURL(a.href,false)==='/'+page)
 currentLink.setAttribute('aria-current','page')
 currentLink.closest('.group')?.classList.add('active')
 const quick=$('.fast')
@@ -85,6 +110,7 @@ function jump(target){
 }
 const en=()=>root.lang==='en'
 function language(english){
+ localizeLinks(english)
  root.lang=english?'en':'es'
  all('[data-en]').forEach(el=>{el.dataset.es??=el.textContent;el.textContent=el.dataset[root.lang]})
  all('#lang button').forEach(b=>b.setAttribute('aria-pressed',b.lang===root.lang))
@@ -98,7 +124,7 @@ function language(english){
  nav.ariaLabel=english?'Main navigation':'Navegación principal'
  all('[data-alt-es]').forEach(img=>img.alt=english?img.dataset.altEn:img.dataset.altEs)
  if($('#phone'))$('#phone').ariaLabel=english?'ACC phone demo':'Demostración de ACC en un teléfono'
- if($('.lab'))$('.lab').ariaLabel=english?'Text size comparison':'Comparación de tamaños de letra'
+ if($('.lab'))$('.lab').ariaLabel=english?'Accessibility comparison':'Comparación de accesibilidad'
  keep('lang',root.lang)
  updateDemo()
 }
@@ -145,6 +171,13 @@ function updateDemo(){
  $('#pct').textContent=scale.value+'%'
  const lab=$('.lab')
  lab.style.setProperty('--demo-scale',scale.value/100)
+ if($('#slots:not([hidden])')){
+  const before=lab.classList.contains('before')
+  const hint=before?['¿Qué turno está libre? Probá quitar el color.','Which time is available? Try removing the color.']:['El turno de las 10:30 está disponible. Podés identificarlo incluso sin color.','The 10:30 appointment is available. You can tell even without color.']
+  const msg=hint[en()?1:0]
+  if($('#result').textContent!==msg)$('#result').textContent=msg
+  return
+ }
  const note=$('#delivery:not([hidden]) .note')
  const action=$('.sampleAction')
  const clipped=note&&note.scrollHeight>note.clientHeight+1
@@ -157,6 +190,7 @@ function updateDemo(){
 }
 if(scale){
  scale.oninput=updateDemo
+ if($('#gray'))$('#gray').onchange=e=>$('#slots').classList.toggle('mono',e.target.checked)
  all('[data-mode]').forEach(b=>b.onclick=()=>{
   all('[data-mode]').forEach(el=>el.setAttribute('aria-pressed',el===b))
   $('.lab').classList.toggle('before',b.dataset.mode==='before')
@@ -165,6 +199,7 @@ if(scale){
  all('[data-case]').forEach(b=>b.onclick=()=>{
   all('[data-case]').forEach(el=>el.setAttribute('aria-pressed',el===b))
   $('#subscription').hidden=b.dataset.case!=='plan'
+  $('#slots').hidden=b.dataset.case!=='slots'
   $('#delivery').hidden=b.dataset.case!=='delivery'
   updateDemo()
  })
@@ -174,7 +209,7 @@ if(scale){
  }
  document.fonts.ready.then(updateDemo)
 }
-language(read('lang')==='en')
+language(root.lang==='en'||(location.pathname==='/'&&read('lang')==='en'))
 if (page === 'como-trabajamos') {
   const steps = [...document.querySelectorAll('.process details')]
   const expand = $('#expand')
@@ -205,7 +240,8 @@ if (page === 'como-trabajamos') {
 const tryACC = $('#tryACC')
 if (tryACC) tryACC.onclick = () => openACC()
 function follow(){
- const el=document.getElementById(location.hash.slice(1))
+ const el=document.getElementById(location.hash==='#careers'?'trabajo':location.hash.slice(1))
+ if(el&&location.hash==='#careers')el.scrollIntoView()
  if(el?.matches('details'))el.open=true
 }
 follow()

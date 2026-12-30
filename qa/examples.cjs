@@ -8,7 +8,7 @@ module.exports=async(browser,base)=>{
  await p.goto(base+(live?'clientes':'clientes.html'))
  if(live)for(let attempt=0;attempt<15;attempt++){
   console.log("Examples",p.url(),await p.title(),await p.locator("script[src*=studio]").first().getAttribute("src"),await p.locator("[data-case]").count())
-  if(await p.locator("[data-case]").count()===2)break
+  if(await p.locator("[data-case]").count()>=2)break
   await p.waitForTimeout(4000)
   await p.reload()
  }

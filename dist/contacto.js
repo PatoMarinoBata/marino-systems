@@ -1,7 +1,7 @@
 {
  const form=$('#inquiry'), send=$('#submitContact'), status=$('#feedback'), draft=$('#draft')
  const topic=form.elements.topic
- const presets=new URLSearchParams(location.search).get('tema')
+ const presets=topicES(new URLSearchParams(location.search))
  if(presets && Array.from(topic.options).some(o=>o.value===presets)) topic.value=presets
  let live=false,busy=false,done=false,notice=''
  const tr=(es,en)=>root.lang==='en'?en:es
