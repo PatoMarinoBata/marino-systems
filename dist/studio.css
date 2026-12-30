@@ -394,3 +394,15 @@ summary>*,.btn>*,.more>*,.tools,.photo,.figure,.bar>*,.copy,.lab,.screen,.device
 .large .sampleRow,.large .note{font-size:calc(.8rem * var(--demo-scale,1.5))}
 .large .sampleAction{padding-inline:.28em}
 @media(max-width:940px){.cases .copy{width:100%;max-width:36rem;margin:auto}.cases{gap:1.4rem}.cases .label{margin-bottom:.6rem}.caseList{margin-top:1rem}.caseList button{padding:.65em}}
+
+/* Appointment example — only the sample changes when grayscale is on. */
+.slotList{display:grid;gap:.5rem;margin-block:.8rem;font-size:calc(.88rem * var(--demo-scale,1.5))}
+.slot{display:flex;align-items:center;justify-content:space-between;gap:.4em;flex-wrap:wrap;padding:.6em;border:1px solid var(--line);border-radius:.7rem}
+.slot time{display:flex;align-items:center;gap:.45em;font-variant-numeric:tabular-nums}
+.slot time:before{content:"";width:.72em;height:.72em;border-radius:50%;background:#dc5564;flex:none}
+.slot.free time:before{background:#149064}
+.slotState{font-size:.85em;font-weight:600}
+.before .slotState{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+#slots.mono .slotList{filter:grayscale(1)}
+.lab .grayscale{display:flex;align-items:center;justify-content:start;min-height:44px;gap:.55em;cursor:pointer}
+.grayscale input{width:1.25em;height:1.25em;accent-color:var(--accent);margin:0}
