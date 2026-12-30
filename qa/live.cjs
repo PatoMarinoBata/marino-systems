@@ -22,6 +22,7 @@ const assert=require('node:assert/strict')
   await p.waitForTimeout(5000)
  }
  await require('./wide.cjs')(browser,url)
+ await require('./examples.cjs')(browser,url)
  await p.goto(url)
  await p.locator('#skipACC').waitFor({state:'attached'})
  const urls=await p.locator('#nav a').evaluateAll(links=>links.map(a=>a.href))
