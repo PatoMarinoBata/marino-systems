@@ -8,6 +8,17 @@ const assert=require('node:assert/strict')
  p.on('pageerror',e=>errors.push(e.message))
  await p.route('**/api/contact',r=>r.request().method()==='GET'?r.continue():r.abort())
  const url='https://marinosystems.org/'
+ const tag='<meta name="google-site-verification" content="NCSg_0e0lyQ_J0REQlNWAji2BZWErwuX4H3mrVYzBUo"'
+ for(let retry=0;retry<25;retry++){
+  const home=await p.request.get(url,{maxRedirects:0})
+  const head=(await home.text()).split('</head>')[0]
+  if(home.status()===200 && head.includes(tag)){
+   console.log('Verified Google meta in raw public homepage head',home.status())
+   break
+  }
+  if(retry===24)throw Error('Missing verification tag on homepage')
+  await p.waitForTimeout(5000)
+ }
  const fs=require('node:fs')
  for(let i=0;i<12;i++){
   await p.goto(url)
