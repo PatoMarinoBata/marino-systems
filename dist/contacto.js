@@ -128,7 +128,7 @@
   controls.forEach(el=>el.disabled=true)
   try{
    const r=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),signal:AbortSignal.timeout(30000)})
-   if(r.ok&&(await r.json()).accepted===true){done=true;form.reset();notice='sent'}
+   if(r.ok&&(await r.json()).accepted===true){done=true;form.reset();notice='sent';document.dispatchEvent(new Event('ms:contact-sent'))}
    else notice=r.status===429?'rate':'failed'
   }catch{notice='failed'}
   finally{busy=false;controls.forEach(el=>el.disabled=false);render();status.focus()}

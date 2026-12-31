@@ -77,6 +77,7 @@ const quick=$('.fast')
 function openACC(shortcuts=false){
  quick.open=shortcuts
  panel.showModal()
+ document.dispatchEvent(new Event('ms:acc-open'))
  panel.scrollTop=0
  if(shortcuts)quick.querySelector('summary').focus()
 }
@@ -272,3 +273,91 @@ function drift(){
  }
 }
 addEventListener('scroll',()=>{if(!pending&&motion()){pending=true;requestAnimationFrame(drift)}},{passive:true})
+
+// Optional audience measurement. No third-party script until consent.
+;(()=>{
+ const id='G-H0ZXG13KYH', key='ms-analytics-v1'
+ const allowedHost=['marinosystems.org','www.marinosystems.org'].includes(location.hostname)
+ let choice=read(key), loaded=false
+ const bar=document.createElement('aside'), copy=document.createElement('span')
+ const yes=document.createElement('button'), no=document.createElement('button'), settings=document.createElement('button')
+ bar.id='analytics-choice'
+ bar.style.cssText='background:var(--paper);color:var(--ink);border-bottom:1px solid var(--line);padding:.7rem 4%;font-size:.94rem;line-height:1.5'
+ const row=document.createElement('div')
+ row.style.cssText='display:flex;align-items:center;gap:.65rem;flex-wrap:wrap;max-width:80rem;margin:auto'
+ copy.style.cssText='flex:1 1 30rem;min-width:0'
+ for(const b of [yes,no,settings]){
+  b.type='button'
+  b.style.cssText='max-width:100%;min-height:44px;color:var(--accent);padding:.45rem .9rem;border:1px solid currentColor;border-radius:1.4rem;white-space:normal;overflow-wrap:anywhere'
+  b.setAttribute('aria-controls',bar.id)
+ }
+ settings.id='analytics-settings'
+ settings.style.cssText+=';display:block;margin:0 auto 1rem;border:0;text-decoration:underline'
+ row.append(copy,yes,no)
+ bar.append(row)
+ $('header').after(bar)
+ $('footer').append(settings)
+ function translate(){
+  bar.setAttribute('aria-label',en()?'Analytics cookies':'Cookies de análisis')
+  copy.textContent=en()?'May we use Google Analytics cookies to measure visits, ACC opens and successful inquiries? You can change your choice in the footer.':'¿Nos permitís usar cookies de Google Analytics para medir visitas, aperturas de ACC y consultas enviadas? Podés cambiar tu decisión al pie de la página.'
+  yes.textContent=en()?'Accept':'Aceptar'
+  no.textContent=en()?'Decline':'Rechazar'
+  settings.textContent=en()?'Analytics cookies':'Cookies de análisis'
+ }
+ translate()
+ new MutationObserver(translate).observe(root,{attributeFilter:['lang']})
+ function tag(){window.dataLayer.push(arguments)}
+ function start(){
+  if(!allowedHost||loaded||choice!=='yes')return
+  loaded=true
+  window['ga-disable-'+id]=false
+  window.dataLayer=window.dataLayer||[]
+  window.gtag=tag
+  tag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'})
+  tag('js',new Date())
+  let ref=''
+  try{ref=new URL(document.referrer).origin}catch{}
+  tag('config',id,{allow_google_signals:false,allow_ad_personalization_signals:false,
+   page_location:location.origin+location.pathname,page_referrer:ref,cookie_domain:'marinosystems.org'})
+  const script=document.createElement('script')
+  script.async=true
+  script.src='https://www.googletagmanager.com/gtag/js?id='+id
+  document.head.append(script)
+ }
+ function show(open){
+  bar.hidden=!open
+  settings.setAttribute('aria-expanded',String(open))
+ }
+ function choose(next){
+  const fromFooter=choice==='yes'||choice==='no'
+  choice=next
+  keep(key,next)
+  show(false)
+  if(next==='yes'){window['ga-disable-'+id]=false;start()}
+  else{
+   window['ga-disable-'+id]=true
+   if(allowedHost)for(const name of ['_ga','_ga_'+id.slice(2)]){
+    document.cookie=name+'=; Max-Age=0; Path=/; Domain=marinosystems.org'
+    document.cookie=name+'=; Max-Age=0; Path=/'
+   }
+  }
+  if(fromFooter)settings.focus()
+  else $('#main').focus({preventScroll:true})
+ }
+ yes.onclick=()=>choose('yes')
+ no.onclick=()=>choose('no')
+ settings.onclick=()=>{show(true);yes.focus();bar.scrollIntoView({block:'center'})}
+ show(!['yes','no'].includes(choice))
+ start()
+ function measure(event){
+  if(loaded&&choice==='yes')tag('event',event,{send_to:id})
+ }
+ document.addEventListener('ms:acc-open',()=>measure('acc_open'))
+ document.addEventListener('ms:contact-sent',()=>measure('generate_lead'))
+ addEventListener('storage',e=>{if(e.key===key&&e.newValue!==choice){
+  choice=e.newValue
+  window['ga-disable-'+id]=choice!=='yes'
+  show(!choice)
+  start()
+ }})
+})()
