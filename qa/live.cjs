@@ -2,6 +2,7 @@ const {chromium}=require('playwright')
 const assert=require('node:assert/strict')
 ;(async()=>{
  const browser=await chromium.launch()
+ await require("./analytics.cjs")(browser)
  const p=await browser.newPage({viewport:{width:360,height:720}})
  p.setDefaultTimeout(5000)
  const errors=[]
