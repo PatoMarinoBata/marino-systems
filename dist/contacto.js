@@ -6,6 +6,7 @@
  let live=false,busy=false,done=false,notice=''
  const tr=(es,en)=>root.lang==='en'?en:es
  const hints={
+  desarrollo:['¿Qué tarea querés simplificar y cómo la resolvés hoy?','What task would you like to simplify and how do you handle it today?'],
   acc:['Antes de integrar ACC, auditamos tu plataforma.','We audit your platform before integrating ACC.'],
   auditoria:['¿Qué tarea te gustaría que revisemos?','Which task would you like us to check?'],
   mejoras:['¿Qué pasa y qué debería pasar?','What happens and what should happen instead?'],

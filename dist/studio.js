@@ -46,7 +46,7 @@ document.addEventListener('keydown',e=>{
  else if(nav.classList.contains('open')){menu(false);trigger.focus()}
 })
 const routes={'':'/en/',servicios:'/en/services','como-trabajamos':'/en/what-we-do',clientes:'/en/examples',acc:'/en/acc',nosotros:'/en/about-us','impacto-social':'/en/social-impact',contacto:'/en/contact'}
-const topics={auditoria:'audit',mejoras:'improvements',ong:'nonprofit',trabajo:'careers',colaborar:'partnership',acc:'acc',otro:'other'}
+const topics={auditoria:'audit',mejoras:'improvements',desarrollo:'custom-software',ong:'nonprofit',trabajo:'careers',colaborar:'partnership',acc:'acc',otro:'other'}
 function topicES(params){
  return params.get('tema')||Object.keys(topics).find(k=>topics[k]===params.get('topic'))
 }
