@@ -17,23 +17,23 @@ labels={'Menú':'Menu','Cerrar':'Close','Comparación de tamaños de letra':'Acc
 origin='https://marinosystems.org'
 titles={
  '':('Accesibilidad digital y auditorías web','Digital accessibility and web audits'),
- 'servicios':('Auditoría y remediación de accesibilidad','Accessibility audits and remediation'),
+ 'servicios':('Auditorías de accesibilidad y software a medida','Accessibility audits and custom software'),
  'como-trabajamos':('Qué hacemos en una auditoría de accesibilidad','What we do in an accessibility audit'),
  'clientes':('Ejemplos interactivos de accesibilidad','Interactive accessibility examples'),
  'acc':('Botón ACC de accesibilidad','ACC accessibility button'),
  'nosotros':('Nosotros y nuestra historia','About us and our story'),
  'impacto-social':('Impacto social y accesibilidad para ONG','Social impact and accessibility for nonprofits'),
- 'contacto':('Contacto y consultas sobre accesibilidad','Contact us about accessibility')
+ 'contacto':('Contacto y consultas sobre software y accesibilidad','Contact us about software and accessibility'),
 }
 descriptions={
- '':('En Marino Systems auditamos sitios y aplicaciones, corregimos barreras en el código e integramos el botón ACC según las necesidades de cada proyecto.','Marino Systems audits websites and apps, fixes accessibility barriers in code and tailors the ACC button to each project.'),
- 'servicios':('Pedí una auditoría de accesibilidad para tu sitio o aplicación. Podés recibir un informe o una demostración y decidir qué mejoras implementar.','Request an accessibility audit for your website or app. Get a report or a live walkthrough and decide which changes to implement.'),
+ '':('Marino Systems desarrolla software a medida, audita sitios y aplicaciones e integra el botón ACC para mejorar la accesibilidad digital.','Marino Systems builds custom software, audits websites and apps for accessibility and integrates the ACC button.'),
+ 'servicios':('Conocé nuestros servicios de auditoría de accesibilidad, corrección de código, integración del botón ACC y desarrollo de software a medida.','Explore our accessibility audits, code fixes, ACC button integration and custom software development services.'),
  'como-trabajamos':('Conocé las cinco etapas de una auditoría de accesibilidad, desde la revisión de las páginas públicas hasta la entrega del código para tu equipo.','Explore our five steps, from reviewing public pages and discussing audit findings to delivering changes for your team to deploy.'),
  'clientes':('Probá qué pasa al agrandar la letra, leer un mensaje que se corta o elegir un turno sin distinguir colores. Compará cada pantalla antes y después.','Try changing a plan with larger text, reading a clipped message and finding an appointment without relying on color. Compare each screen before and after.'),
  'acc':('Probá el botón ACC y conocé cómo adaptamos sus controles de lectura, contraste y navegación después de auditar tu sitio o aplicación.','Try the ACC button and see how we tailor text size, contrast and navigation controls after auditing your website or app.'),
  'nosotros':('Conocé la historia de Marino Systems y cómo una dificultad al cambiar de plan desde el celular nos llevó a trabajar en accesibilidad digital.','Read how a frustrating experience changing a plan on a phone led Marino Systems to work on digital accessibility.'),
  'impacto-social':('Conocé nuestro compromiso con la participación de personas con discapacidad y las opciones de auditoría para organizaciones sin fines de lucro.','Learn about our commitment to involving people with disabilities and our accessibility audit options for nonprofit organizations.'),
- 'contacto':('Contanos qué querés mejorar en tu sitio o aplicación. Consultá por auditorías, correcciones de accesibilidad o la integración del botón ACC.','Tell us what you want to improve on your website or app. Ask about accessibility audits, code fixes or integrating the ACC button.')
+ 'contacto':('Consultanos por una auditoría, por el botón ACC o por una aplicación a medida. Contanos tu idea y te respondemos por correo.','Ask about an accessibility audit, the ACC button or a custom app. Tell us about your project and we’ll reply by email.'),
 }
 sitemap=ET.Element('urlset',xmlns='http://www.sitemaps.org/schemas/sitemap/0.9')
 for src in sorted(dist.glob('*.html')):
