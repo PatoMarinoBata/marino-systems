@@ -118,6 +118,11 @@ function language(english){
  desc.dataset.es??=desc.content
  desc.content=english?desc.dataset.english:desc.dataset.es
  document.title=(english?document.body.dataset.english:document.body.dataset.title)+' | Marino Systems'
+ const canonical=$('link[rel="canonical"]')
+ if(canonical){
+  canonical.href='https://marinosystems.org'+(english?routes[page]:'/'+page)
+  for(const [key,value] of Object.entries({title:document.title,description:desc.content,url:canonical.href}))$('meta[property="og:'+key+'"]').content=value
+ }
  $('#close').ariaLabel=english?'Close':'Cerrar'
  trigger.ariaLabel=english?'Menu':'Menú'
  $('#acc').ariaLabel=english?'ACC · Accessibility':'ACC · Accesibilidad'
