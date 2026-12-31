@@ -1,5 +1,5 @@
 const assert=require('node:assert/strict')
-module.exports=async browser=>{
+module.exports=async (browser,live=false)=>{
  const p=await browser.newPage({viewport:{width:1280,height:800}})
  p.setDefaultTimeout(6500)
  let tags=0, accepted=false
@@ -11,6 +11,7 @@ module.exports=async browser=>{
   }
   if(u.hostname!=='marinosystems.org')return r.abort()
   if(u.pathname==='/api/contact')return r.fulfill({json:{ready:true,accepted}})
+  if(live)return r.continue()
   return r.fulfill({path:'dist'+(u.pathname==='/contacto'?'/contacto.html':u.pathname)})
  })
  await p.goto('https://marinosystems.org/contacto?tema=auditoria')
@@ -45,5 +46,5 @@ module.exports=async browser=>{
  await p.click('#acc')
  assert.equal(await count('acc_open'),1)
  await p.close()
- console.log('Analytics OK: opt-in, ACC, rejection, failed and successful contact, no field values')
+ console.log(live?'Production':'Local','Analytics OK: opt-in, ACC, rejection, failed and successful contact, no field values')
 }

@@ -33,6 +33,7 @@ const assert=require('node:assert/strict')
   if(results.length===2&&results.every(Boolean))break
   await p.waitForTimeout(5000)
  }
+ await require('./analytics.cjs')(browser,true)
  await require('./search.cjs')(browser,url)
  await require('./wide.cjs')(browser,url)
  await require('./examples.cjs')(browser,url)
